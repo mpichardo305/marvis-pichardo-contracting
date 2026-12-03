@@ -35,7 +35,7 @@ export default function Home() {
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">Transform Your Space with Expert Craftsmanship</h1>
             <p className="text-xl mb-8 max-w-2xl mx-auto">
-              25 years of engineering experience bringing modern, sleek, and functional designs to life.
+              20 years of construction experience bringing modern, sleek, and functional designs to life.
             </p>
             <a href="tel:305-562-0288" className="hidden md:inline-flex">
               <Button size="lg" className="text-lg px-8">

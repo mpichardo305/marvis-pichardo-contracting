@@ -98,23 +98,23 @@ export default function Home() {
           </svg>
 
           <div className="container relative z-10 mx-auto px-4 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">Transform Your Space with Expert Craftsmanship in Naples, FL</h1>
-            <p className="text-xl mb-2 max-w-2xl mx-auto">
-              Felix Gonzalez remodels kitchens, bathrooms, and whole interiors throughout Naples, Marco Island, and
-              Collier County. Call and you talk to the contractor who will be on your job &mdash; most calls are returned
-              the same day.
+            <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-primary">
+              General Contractor &middot; Naples, FL
             </p>
-            <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-8">
-              Reliable, built to Perfection
+            <h1 className="mb-5 text-4xl font-bold md:text-6xl">Expert Craftsmanship in Naples</h1>
+            <p className="mx-auto mb-4 max-w-xl text-xl text-gray-700">
+              Kitchen and bathroom remodeling across Naples and Collier County. Calls returned the same day.
+            </p>
+            <p className="mb-8 text-sm font-semibold uppercase tracking-wide text-primary">
+              Reliable, Built to Perfection
             </p>
             <a href="tel:239-200-1991" className="inline-flex">
               <Button size="lg" className="text-lg px-8">
               Start Your Project
               </Button>
             </a>
-            <p className="mt-6 text-sm text-gray-700">
-              Certified General Contractor CGC1538203 &middot; Licensed &amp; insured &middot; 20 years of construction
-              experience
+            <p className="mt-6 text-sm text-gray-600">
+              Licensed &amp; Insured &middot; CGC1538203 &middot; 20 Years Experience
             </p>
           </div>
         </section>
@@ -143,7 +143,7 @@ export default function Home() {
                   <h3 className="text-xl font-semibold mb-4">{service}</h3>
                   <p className="text-gray-600">
                     {service === "Kitchen Remodeling" &&
-                      "Full kitchen remodels for Naples homes \u2014 cabinets, countertops, tile, and layout changes."}
+                      "Full kitchen remodels for Naples homes. Cabinets, countertops, tile, and layout changes."}
                     {service === "Bathroom Remodeling" &&
                       "Bathroom remodels across Collier County, including walk-in and curbless showers."}
                     {service === "Custom Showers" &&
@@ -287,7 +287,7 @@ export default function Home() {
               <p className="text-sm text-gray-300">
                 Naples, Marco Island, Bonita Springs, Immokalee, and all of Collier County, Florida
               </p>
-              <p className="text-sm text-gray-300">Service-area business &mdash; we come to you.</p>
+              <p className="text-sm text-gray-300">Service-area business. We come to you.</p>
             </div>
             <div>
               <p className="font-semibold">Contact</p>
@@ -297,7 +297,7 @@ export default function Home() {
                 </a>
               </p>
               <p className="mt-2 text-sm text-gray-300">By appointment</p>
-              <p className="text-sm text-gray-300">Calls answered 8am&ndash;8pm, seven days a week</p>
+              <p className="text-sm text-gray-300">Calls answered 8am to 8pm, seven days a week</p>
             </div>
           </div>
           <p className="mt-8 border-t border-gray-700 pt-6 text-center text-sm text-gray-400">

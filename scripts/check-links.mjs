@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+/**
+ * Crawls every known page and verifies each internal link returns 200.
+ *
+ * Usage:
+ *   node scripts/check-links.mjs                  # against http://localhost:3000
+ *   node scripts/check-links.mjs --prod           # against the live site
+ *   node scripts/check-links.mjs http://host:3001 # against any base URL
+ *
+ * Exit code 0 = all links good. Non-zero = something is broken; do not publish.
+ *
+ * NOTE ON THE ZERO-LINKS GUARD: an earlier ad-hoc version of this check
+ * silently extracted zero hrefs and still printed "all links resolve".
+ * A link checker that finds nothing must FAIL, never pass. That is what
+ * MIN_EXPECTED_LINKS below enforces.
+ */
+
+import { readFileSync } from "node:fs"
+
+const PROD = "https://www.cleverbuildersflorida.com"
+const LOCAL = "http://localhost:3000"
+
+const arg = process.argv[2]
+const BASE = !arg ? LOCAL : arg === "--prod" ? PROD : arg.replace(/\/$/, "")
+
+// A crawl that finds fewer links than this is a broken crawl, not a clean site.
+const MIN_EXPECTED_LINKS = 20
+
+function slugsFromSource() {
+  const src = readFileSync(new URL("../lib/services.ts", import.meta.url), "utf8")
+  return [...src.matchAll(/"slug": "([a-z-]+)"/g)].map((m) => m[1])
+}
+
+async function fetchPage(path) {
+  try {
+    const res = await fetch(BASE + path, {
+      headers: { "User-Agent": "link-checker" },
+      redirect: "follow",
+    })
+    const body = res.ok ? await res.text() : ""
+    return { status: res.status, body }
+  } catch (err) {
+    return { status: 0, body: "", error: err.message }
+  }
+}
+
+const red = (s) => `\x1b[31m${s}\x1b[0m`
+const green = (s) => `\x1b[32m${s}\x1b[0m`
+const dim = (s) => `\x1b[2m${s}\x1b[0m`
+
+async function main() {
+  const slugs = slugsFromSource()
+  const pages = ["/", "/services", ...slugs.map((s) => `/services/${s}`)]
+
+  console.log(`\nLink check against ${BASE}`)
+  console.log(dim(`crawling ${pages.length} pages (${slugs.length} services)\n`))
+
+  const linkSources = new Map() // href -> Set of pages it was found on
+  const unreachable = []
+
+  for (const page of pages) {
+    const { status, body, error } = await fetchPage(page)
+    if (status !== 200) {
+      unreachable.push([page, status, error])
+      continue
+    }
+    for (const [, href] of body.matchAll(/href="([^"]+)"/g)) {
+      if (href.startsWith("/_next")) continue
+      if (!linkSources.has(href)) linkSources.set(href, new Set())
+      linkSources.get(href).add(page)
+    }
+  }
+
+  const all = [...linkSources.keys()]
+  const external = all.filter((h) => /^(tel:|mailto:|https?:)/.test(h))
+  const internal = all.filter((h) => !/^(tel:|mailto:|https?:)/.test(h)).sort()
+
+  console.log(`unique hrefs found : ${all.length}`)
+  console.log(`internal to check  : ${internal.length}`)
+  console.log(`external / tel     : ${external.length} ${dim("(not fetched)")}\n`)
+
+  // Guard: a crawl that finds nothing is a failed crawl.
+  if (internal.length < MIN_EXPECTED_LINKS) {
+    console.error(
+      red(
+        `FAIL: only ${internal.length} internal links found (expected at least ${MIN_EXPECTED_LINKS}).\n` +
+          `The crawl itself is broken — the site was NOT verified. Is the dev server running?`
+      )
+    )
+    process.exit(2)
+  }
+
+  const cache = new Map()
+  const broken = []
+  for (const href of internal) {
+    const target = href.split("#")[0] || "/"
+    if (!cache.has(target)) cache.set(target, (await fetchPage(target)).status)
+    const status = cache.get(target)
+    if (status !== 200) broken.push([href, status, [...linkSources.get(href)].slice(0, 3)])
+  }
+
+  // Every service page must be reachable from the homepage.
+  const { body: home } = await fetchPage("/")
+  const linkedFromHome = new Set([...home.matchAll(/href="\/services\/([a-z-]+)"/g)].map((m) => m[1]))
+  const orphans = slugs.filter((s) => !linkedFromHome.has(s))
+
+  let failed = false
+
+  if (unreachable.length) {
+    failed = true
+    console.error(red(`${unreachable.length} page(s) did not load:`))
+    for (const [p, s, e] of unreachable) console.error(`  ${s || "ERR"}  ${p}${e ? `  ${e}` : ""}`)
+    console.error("")
+  }
+
+  if (broken.length) {
+    failed = true
+    console.error(red(`${broken.length} broken link(s):`))
+    for (const [href, status, on] of broken) console.error(`  ${status}  ${href}  ${dim(`on ${on.join(", ")}`)}`)
+    console.error("")
+  }
+
+  if (orphans.length) {
+    failed = true
+    console.error(red(`${orphans.length} service page(s) not linked from the homepage:`))
+    for (const s of orphans) console.error(`  /services/${s}`)
+    console.error("")
+  }
+
+  if (failed) {
+    console.error(red("RESULT: FAILED — do not publish.\n"))
+    process.exit(1)
+  }
+
+  console.log(green(`PASS: ${internal.length} internal links resolve 200 across ${pages.length} pages`))
+  console.log(green(`PASS: all ${slugs.length} service pages linked from the homepage\n`))
+}
+
+main()

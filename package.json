@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "check:links": "node scripts/check-links.mjs",
+    "check:links:prod": "node scripts/check-links.mjs --prod",
+    "preflight": "next build && node scripts/check-links.mjs --prod"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

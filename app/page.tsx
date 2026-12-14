@@ -296,6 +296,8 @@ export default function Home() {
                   (239) 200-1991
                 </a>
               </p>
+              <p className="mt-2 text-sm text-gray-300">By appointment</p>
+              <p className="text-sm text-gray-300">Calls answered 8am&ndash;8pm, seven days a week</p>
             </div>
           </div>
           <p className="mt-8 border-t border-gray-700 pt-6 text-center text-sm text-gray-400">

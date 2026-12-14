@@ -48,6 +48,12 @@ const localBusinessSchema = {
     { '@type': 'City', name: 'Immokalee' },
     { '@type': 'AdministrativeArea', name: 'Collier County' },
   ],
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '08:00',
+    closes: '20:00',
+  },
   hasCredential: {
     '@type': 'EducationalOccupationalCredential',
     credentialCategory: 'Certified General Contractor License',

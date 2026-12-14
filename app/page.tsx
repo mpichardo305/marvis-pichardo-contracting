@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import EmailForm from "@/components/EmailForm"
 import Link from "next/link"
-import { services, getService } from "@/lib/services"
+import { services, getService, SERVICE_CATEGORIES } from "@/lib/services"
 import SiteHeader from "@/components/SiteHeader"
 import SiteFooter from "@/components/SiteFooter"
 
@@ -21,6 +21,10 @@ const FEATURED_SLUGS = [
 export default function Home() {
   const FEATURED = FEATURED_SLUGS.map(getService).filter(Boolean) as typeof services
   const OTHERS = services.filter((s) => !FEATURED_SLUGS.includes(s.slug))
+  const OTHER_GROUPS = SERVICE_CATEGORIES.map((category) => ({
+    category,
+    items: OTHERS.filter((s) => s.category === category),
+  })).filter((g) => g.items.length > 0)
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -101,21 +105,34 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mt-10 mb-16">
+        <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4">
-            <h2 className="text-xl font-bold mb-4">More Ways We Can Help Naples Homeowners</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {OTHERS.map((service) => (
-                <Link
-                  key={service.slug}
-                  href={`/services/${service.slug}`}
-                  className="block border rounded-xl p-4 shadow-sm bg-gray-50 transition-colors hover:border-primary"
-                >
-                  <h3 className="text-base font-medium">{service.name}</h3>
-                </Link>
+            <h2 className="mb-2 text-3xl font-bold text-center">More Ways We Can Help Naples Homeowners</h2>
+            <p className="mb-12 text-center text-gray-600 max-w-2xl mx-auto">
+              Every service below is work Clever Builders performs across Collier County.
+            </p>
+            <div className="grid gap-10 md:grid-cols-2">
+              {OTHER_GROUPS.map((group) => (
+                <div key={group.category}>
+                  <h3 className="mb-4 border-b pb-2 text-sm font-semibold uppercase tracking-widest text-primary">
+                    {group.category}
+                  </h3>
+                  <ul className="space-y-2">
+                    {group.items.map((service) => (
+                      <li key={service.slug}>
+                        <Link
+                          href={`/services/${service.slug}`}
+                          className="block rounded-lg border bg-white p-3 text-base font-medium transition-colors hover:border-primary hover:text-primary"
+                        >
+                          {service.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
             </div>
-            <div className="mt-8 text-center">
+            <div className="mt-12 text-center">
               <Link href="/services" className="inline-flex">
                 <Button size="lg" variant="outline">
                   View all {services.length} services

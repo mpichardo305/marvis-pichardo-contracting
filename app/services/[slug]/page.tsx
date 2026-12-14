@@ -6,6 +6,7 @@ import SiteFooter from "@/components/SiteFooter"
 import { Button } from "@/components/ui/button"
 import EmailForm from "@/components/EmailForm"
 import { services, getService } from "@/lib/services"
+import { hubForService } from "@/lib/hubs"
 
 const SITE_URL = "https://www.cleverbuildersflorida.com"
 
@@ -42,6 +43,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!service) notFound()
 
   const related = service.related.map(getService).filter(Boolean)
+  const hub = hubForService(service)
+  const hubServicesCount = hub ? services.filter((s) => s.category === hub.category).length : 0
   const url = `${SITE_URL}/services/${service.slug}`
 
   const schema = [
@@ -63,7 +66,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+        ...(hub
+          ? [{ "@type": "ListItem", position: 2, name: hub.name, item: `${SITE_URL}/${hub.slug}` }]
+          : [{ "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` }]),
         { "@type": "ListItem", position: 3, name: service.name, item: url },
       ],
     },
@@ -90,13 +95,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 Home
               </Link>
               <span className="px-2">/</span>
-              <Link href="/services" className="hover:underline">
-                Services
+              <Link href={hub ? `/${hub.slug}` : "/services"} className="hover:underline">
+                {hub ? hub.name : "Services"}
               </Link>
               <span className="px-2">/</span>
               <span className="text-gray-900">{service.name}</span>
             </nav>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">{service.category}</p>
+            {hub && (
+              <p className="mb-3 text-sm font-semibold uppercase tracking-widest">
+                <Link href={`/${hub.slug}`} className="text-primary hover:underline">
+                  {hub.name}
+                </Link>
+              </p>
+            )}
             <h1 className="mb-5 max-w-3xl text-3xl font-bold md:text-5xl">{service.name} in Naples, FL</h1>
             <p className="max-w-2xl text-lg text-gray-700">{service.intro}</p>
             <a href="tel:239-200-1991" className="mt-8 inline-flex">
@@ -153,6 +164,18 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   <Button className="w-full">Call (239) 200-1991</Button>
                 </a>
               </div>
+
+              {hub && (
+                <div className="mt-8 rounded-lg border p-6">
+                  <h2 className="mb-2 text-lg font-bold">All {hub.name.toLowerCase()}</h2>
+                  <p className="mb-4 text-sm text-gray-600">
+                    This is one of {hubServicesCount} services in {hub.name}.
+                  </p>
+                  <Link href={`/${hub.slug}`} className="font-medium text-primary hover:underline">
+                    {hub.name} in Naples &rarr;
+                  </Link>
+                </div>
+              )}
 
               {related.length > 0 && (
                 <div className="mt-8">

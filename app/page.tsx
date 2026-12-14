@@ -4,27 +4,12 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import EmailForm from "@/components/EmailForm"
 import Link from "next/link"
-import { services, getService, SERVICE_CATEGORIES } from "@/lib/services"
+import { services } from "@/lib/services"
+import { hubs, hubServices } from "@/lib/hubs"
 import SiteHeader from "@/components/SiteHeader"
 import SiteFooter from "@/components/SiteFooter"
 
-const FEATURED_SLUGS = [
-  "kitchen-remodeling",
-  "bathroom-remodeling",
-  "custom-showers",
-  "tile-installation",
-  "vinyl-laminate-flooring",
-  "electrical-upgrades",
-  "plumbing-upgrades",
-]
-
 export default function Home() {
-  const FEATURED = FEATURED_SLUGS.map(getService).filter(Boolean) as typeof services
-  const OTHERS = services.filter((s) => !FEATURED_SLUGS.includes(s.slug))
-  const OTHER_GROUPS = SERVICE_CATEGORIES.map((category) => ({
-    category,
-    items: OTHERS.filter((s) => s.category === category),
-  })).filter((g) => g.items.length > 0)
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -86,15 +71,18 @@ export default function Home() {
               Remodeling and renovation work for homes and commercial spaces across Naples, Marco Island, Bonita
               Springs, and the rest of Collier County.
             </p>
-            <div className="grid md:grid-cols-3 gap-8">
-              {FEATURED.map((service) => (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {hubs.map((hub) => (
                 <Link
-                  key={service.slug}
-                  href={`/services/${service.slug}`}
-                  className="block border rounded-lg p-6 text-center transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/20"
+                  key={hub.slug}
+                  href={`/${hub.slug}`}
+                  className="flex flex-col rounded-lg border p-6 transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/20"
                 >
-                  <h3 className="text-xl font-semibold mb-4">{service.name}</h3>
-                  <p className="text-gray-600">{service.intro.split(". ")[0]}.</p>
+                  <h3 className="mb-3 text-xl font-semibold">{hub.name}</h3>
+                  <p className="mb-4 flex-grow text-gray-600">{hub.intro.split(". ")[0]}.</p>
+                  <span className="text-sm font-medium text-primary">
+                    {hubServices(hub).length} services &rarr;
+                  </span>
                 </Link>
               ))}
             </div>
@@ -102,37 +90,7 @@ export default function Home() {
               As a Certified General Contractor, Clever Builders LLC manages your project end to end. Electrical and
               plumbing scopes are performed by independently licensed subcontractors under our supervision.
             </p>
-          </div>
-        </section>
-
-        <section className="py-16 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <h2 className="mb-2 text-3xl font-bold text-center">More Ways We Can Help Naples Homeowners</h2>
-            <p className="mb-12 text-center text-gray-600 max-w-2xl mx-auto">
-              Every service below is work Clever Builders performs across Collier County.
-            </p>
-            <div className="grid gap-10 md:grid-cols-2">
-              {OTHER_GROUPS.map((group) => (
-                <div key={group.category}>
-                  <h3 className="mb-4 border-b pb-2 text-sm font-semibold uppercase tracking-widest text-primary">
-                    {group.category}
-                  </h3>
-                  <ul className="space-y-2">
-                    {group.items.map((service) => (
-                      <li key={service.slug}>
-                        <Link
-                          href={`/services/${service.slug}`}
-                          className="block rounded-lg border bg-white p-3 text-base font-medium transition-colors hover:border-primary hover:text-primary"
-                        >
-                          {service.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <div className="mt-12 text-center">
+            <div className="mt-10 text-center">
               <Link href="/services" className="inline-flex">
                 <Button size="lg" variant="outline">
                   View all {services.length} services

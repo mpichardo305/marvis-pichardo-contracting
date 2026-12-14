@@ -3,7 +3,8 @@ import type { Metadata } from "next"
 import SiteHeader from "@/components/SiteHeader"
 import SiteFooter from "@/components/SiteFooter"
 import { Button } from "@/components/ui/button"
-import { servicesByCategory, services } from "@/lib/services"
+import { services } from "@/lib/services"
+import { hubs, hubServices } from "@/lib/hubs"
 
 export const metadata: Metadata = {
   title: "Our Services in Naples, FL | Clever Builders LLC",
@@ -13,8 +14,6 @@ export const metadata: Metadata = {
 }
 
 export default function ServicesIndex() {
-  const groups = servicesByCategory()
-
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
@@ -34,11 +33,20 @@ export default function ServicesIndex() {
 
         <section className="py-16">
           <div className="container mx-auto px-4">
-            {groups.map((group) => (
-              <div key={group.category} className="mb-14">
-                <h2 className="mb-6 border-b pb-3 text-2xl font-bold">{group.category}</h2>
+            {hubs.map((hub) => (
+              <div key={hub.slug} className="mb-14">
+                <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b pb-3">
+                  <h2 className="text-2xl font-bold">
+                    <Link href={`/${hub.slug}`} className="hover:text-primary hover:underline">
+                      {hub.name}
+                    </Link>
+                  </h2>
+                  <Link href={`/${hub.slug}`} className="text-sm font-medium text-primary hover:underline">
+                    {hub.name} overview &rarr;
+                  </Link>
+                </div>
                 <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  {group.items.map((service) => (
+                  {hubServices(hub).map((service) => (
                     <Link
                       key={service.slug}
                       href={`/services/${service.slug}`}

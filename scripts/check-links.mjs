@@ -31,6 +31,20 @@ function slugsFromSource() {
   return [...src.matchAll(/"slug": "([a-z-]+)"/g)].map((m) => m[1])
 }
 
+function hubsFromSource() {
+  const src = readFileSync(new URL("../lib/hubs.ts", import.meta.url), "utf8")
+  const slugs = [...src.matchAll(/^\s{4}slug: "([a-z-]+)",/gm)].map((m) => m[1])
+  const cats = [...src.matchAll(/^\s{4}category: "([^"]+)",/gm)].map((m) => m[1])
+  return slugs.map((slug, i) => ({ slug, category: cats[i] }))
+}
+
+function categoryOf(slug) {
+  const src = readFileSync(new URL("../lib/services.ts", import.meta.url), "utf8")
+  const block = src.split(`"slug": "${slug}"`)[1] || ""
+  const m = block.match(/"category": "([^"]+)"/)
+  return m ? m[1] : null
+}
+
 async function fetchPage(path) {
   try {
     const res = await fetch(BASE + path, {
@@ -50,7 +64,13 @@ const dim = (s) => `\x1b[2m${s}\x1b[0m`
 
 async function main() {
   const slugs = slugsFromSource()
-  const pages = ["/", "/services", ...slugs.map((s) => `/services/${s}`)]
+  const hubList = hubsFromSource()
+  const pages = [
+    "/",
+    "/services",
+    ...hubList.map((h) => `/${h.slug}`),
+    ...slugs.map((s) => `/services/${s}`),
+  ]
 
   console.log(`\nLink check against ${BASE}`)
   console.log(dim(`crawling ${pages.length} pages (${slugs.length} services)\n`))
@@ -99,10 +119,23 @@ async function main() {
     if (status !== 200) broken.push([href, status, [...linkSources.get(href)].slice(0, 3)])
   }
 
-  // Every service page must be reachable from the homepage.
+  // Structure: homepage -> category hub -> service page, and each service links back up.
   const { body: home } = await fetchPage("/")
-  const linkedFromHome = new Set([...home.matchAll(/href="\/services\/([a-z-]+)"/g)].map((m) => m[1]))
-  const orphans = slugs.filter((s) => !linkedFromHome.has(s))
+  const hubsOnHome = new Set([...home.matchAll(/href="\/([a-z-]+)"/g)].map((m) => m[1]))
+  const hubsMissingFromHome = hubList.filter((h) => !hubsOnHome.has(h.slug))
+
+  const orphans = []       // service not listed on its hub
+  const noWayBack = []     // service page does not link up to its hub
+  for (const hub of hubList) {
+    const { body } = await fetchPage(`/${hub.slug}`)
+    const listed = new Set([...body.matchAll(/href="\/services\/([a-z-]+)"/g)].map((m) => m[1]))
+    for (const slug of slugs) {
+      if (categoryOf(slug) !== hub.category) continue
+      if (!listed.has(slug)) orphans.push(`${slug} (not on /${hub.slug})`)
+      const { body: svc } = await fetchPage(`/services/${slug}`)
+      if (!svc.includes(`href="/${hub.slug}"`)) noWayBack.push(`${slug} -> /${hub.slug}`)
+    }
+  }
 
   let failed = false
 
@@ -120,10 +153,24 @@ async function main() {
     console.error("")
   }
 
+  if (hubsMissingFromHome.length) {
+    failed = true
+    console.error(red(`${hubsMissingFromHome.length} hub(s) not linked from the homepage:`))
+    for (const h of hubsMissingFromHome) console.error(`  /${h.slug}`)
+    console.error("")
+  }
+
   if (orphans.length) {
     failed = true
-    console.error(red(`${orphans.length} service page(s) not linked from the homepage:`))
-    for (const s of orphans) console.error(`  /services/${s}`)
+    console.error(red(`${orphans.length} service page(s) not listed on their hub:`))
+    for (const s of orphans) console.error(`  ${s}`)
+    console.error("")
+  }
+
+  if (noWayBack.length) {
+    failed = true
+    console.error(red(`${noWayBack.length} service page(s) with no link back up to their hub:`))
+    for (const s of noWayBack) console.error(`  ${s}`)
     console.error("")
   }
 
@@ -133,7 +180,9 @@ async function main() {
   }
 
   console.log(green(`PASS: ${internal.length} internal links resolve 200 across ${pages.length} pages`))
-  console.log(green(`PASS: all ${slugs.length} service pages linked from the homepage\n`))
+  console.log(green(`PASS: all ${hubList.length} hubs linked from the homepage`))
+  console.log(green(`PASS: all ${slugs.length} service pages listed on their hub`))
+  console.log(green(`PASS: all ${slugs.length} service pages link back up to their hub\n`))
 }
 
 main()

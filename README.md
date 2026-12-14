@@ -35,9 +35,9 @@ Then resubmit the sitemap in Google Search Console if routes changed.
 
 ### Link checker
 
-`scripts/check-links.mjs` crawls every page (homepage, `/services`, and all service
-pages derived from `lib/services.ts`), extracts every `href`, and fetches each
-internal link.
+`scripts/check-links.mjs` crawls every page (homepage, the category hubs,
+`/services`, and all service pages derived from `lib/hubs.ts` and
+`lib/services.ts`), extracts every `href`, and fetches each internal link.
 
 | Command | Target |
 |---|---|
@@ -49,7 +49,9 @@ It fails the build (non-zero exit) on any of:
 
 - a page that does not return 200
 - an internal link that does not return 200
-- a service page not linked from the homepage (orphan page — invisible to crawlers)
+- a hub not linked from the homepage
+- a service page not listed on its hub (orphan — invisible to crawlers)
+- a service page with no link back up to its hub
 - **fewer than 20 internal links found at all**
 
 That last guard exists for a specific reason. An earlier ad-hoc version of this
@@ -70,6 +72,28 @@ If you ever rewrite this script, keep that guard.
   handled by Vercel. Keep canonicals on `www.`.
 
 ---
+
+## Site structure
+
+The link graph is deliberate, and the link checker enforces it:
+
+```
+homepage  ->  7 category hubs  ->  30 service pages
+                    ^                     |
+                    +---------------------+
+```
+
+The homepage links **only to the hubs**, not to all 30 services. This is the
+structure the local SEO method prescribes: concentrating link equity through a
+small number of hubs beats splitting it 30 ways from the homepage. Each service
+page links back up to its hub from three places (eyebrow, breadcrumb, sidebar).
+
+`/services` remains a flat index of all 30 for human browsing, linked from the
+homepage once.
+
+Hubs live in **`lib/hubs.ts`**, one per `category` value in `lib/services.ts`.
+Every category must have exactly one hub — add a category to `services.ts` and
+you must add its hub, or those services become unreachable.
 
 ## Content
 

@@ -3,72 +3,28 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import EmailForm from "@/components/EmailForm"
-import Logo from "@/components/Logo"
+import Link from "next/link"
+import { services, getService } from "@/lib/services"
+import SiteHeader from "@/components/SiteHeader"
+import SiteFooter from "@/components/SiteFooter"
+
+const FEATURED_SLUGS = [
+  "kitchen-remodeling",
+  "bathroom-remodeling",
+  "custom-showers",
+  "tile-installation",
+  "vinyl-laminate-flooring",
+  "electrical-upgrades",
+  "plumbing-upgrades",
+]
 
 export default function Home() {
+  const FEATURED = FEATURED_SLUGS.map(getService).filter(Boolean) as typeof services
+  const OTHERS = services.filter((s) => !FEATURED_SLUGS.includes(s.slug))
+
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="sticky top-0 z-50 w-full overflow-hidden border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <svg
-          className="pointer-events-none absolute right-0 top-1/2 h-12 w-10 -translate-y-1/2 opacity-90 md:hidden"
-          viewBox="0 0 60 64"
-          preserveAspectRatio="xMidYMid meet"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="headerChevronGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#2a6bb8" />
-              <stop offset="100%" stopColor="#0d2d55" />
-            </linearGradient>
-          </defs>
-          <polygon points="60,0 20,32 60,64" fill="url(#headerChevronGrad)" />
-          <polygon points="60,20 40,32 60,44" fill="#ffffff" opacity="0.25" />
-        </svg>
-        <div className="container relative z-10 mx-auto grid grid-cols-[1fr_auto_1fr] min-h-16 items-center gap-3 py-2">
-          <div className="flex items-center gap-2 justify-self-start">
-            <Logo className="h-8 w-8 shrink-0" />
-            <div className="flex flex-col leading-tight">
-              <span className="whitespace-nowrap text-lg font-bold sm:text-xl">Clever Builders LLC</span>
-              <span className="whitespace-nowrap text-[9px] font-medium uppercase tracking-wide text-muted-foreground sm:text-[10px]">
-                <span className="sm:hidden">Certified GC &middot; Licensed &amp; Insured</span>
-                <span className="hidden sm:inline">Certified General Contractor &middot; Licensed &amp; Insured</span>
-              </span>
-            </div>
-          </div>
-          <nav className="hidden md:flex gap-6 justify-self-center">
-            <a
-              href="#services"
-              className="inline-block text-sm font-medium transition-all duration-200 hover:scale-110 hover:font-bold hover:text-primary"
-            >
-              Services
-            </a>
-            <a
-              href="#about"
-              className="inline-block text-sm font-medium transition-all duration-200 hover:scale-110 hover:font-bold hover:text-primary"
-            >
-              About
-            </a>
-            <a
-              href="#projects"
-              className="inline-block text-sm font-medium transition-all duration-200 hover:scale-110 hover:font-bold hover:text-primary"
-            >
-              Projects
-            </a>
-            <a
-              href="#contact"
-              className="inline-block text-sm font-medium transition-all duration-200 hover:scale-110 hover:font-bold hover:text-primary"
-            >
-              Contact
-            </a>
-          </nav>
-          <a href="tel:239-200-1991" className="inline-flex justify-self-end">
-            <Button size="sm" className="sm:h-10 sm:px-4 sm:py-2">
-              <span className="sm:hidden">Call</span>
-              <span className="hidden sm:inline">Call 239-200-1991</span>
-            </Button>
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="flex-grow">
         <section className="relative overflow-hidden py-20 md:py-32 bg-gradient-to-r from-gray-100 to-gray-200">
@@ -127,37 +83,15 @@ export default function Home() {
               Springs, and the rest of Collier County.
             </p>
             <div className="grid md:grid-cols-3 gap-8">
-             {[
-      "Kitchen Remodeling",
-      "Bathroom Remodeling",
-      "Custom Showers",
-      "Tile Installation",
-      "Vinyl & Laminate Flooring",
-      "Electrical Upgrades & Rewiring",
-      "Plumbing Upgrades & Repairs"
-].map((service, index) => (
-                <div
-                  key={index}
-                  className="border rounded-lg p-6 text-center transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/20"
+              {FEATURED.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  className="block border rounded-lg p-6 text-center transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/20"
                 >
-                  <h3 className="text-xl font-semibold mb-4">{service}</h3>
-                  <p className="text-gray-600">
-                    {service === "Kitchen Remodeling" &&
-                      "Full kitchen remodels for Naples homes. Cabinets, countertops, tile, and layout changes."}
-                    {service === "Bathroom Remodeling" &&
-                      "Bathroom remodels across Collier County, including walk-in and curbless showers."}
-                    {service === "Custom Showers" &&
-                      "Custom tile showers built to fit your space, including low-threshold and grab-bar installs."}
-                    {service === "Tile Installation" &&
-                      "Precise floor, wall, and shower tile installation throughout Naples."}
-                    {service === "Vinyl & Laminate Flooring" &&
-                      "Durable vinyl and laminate flooring suited to Southwest Florida humidity."}
-                    {service === "Electrical Upgrades & Rewiring" &&
-                      "Electrical work required by your remodel, performed by licensed electrical subcontractors we coordinate."}
-                    {service === "Plumbing Upgrades & Repairs" &&
-                      "Plumbing changes required by your remodel, performed by licensed plumbing subcontractors we coordinate."}
-                  </p>
-                </div>
+                  <h3 className="text-xl font-semibold mb-4">{service.name}</h3>
+                  <p className="text-gray-600">{service.intro.split(". ")[0]}.</p>
+                </Link>
               ))}
             </div>
             <p className="mt-8 text-center text-sm text-gray-500 max-w-2xl mx-auto">
@@ -166,33 +100,31 @@ export default function Home() {
             </p>
           </div>
         </section>
-{/* Additional Services Section */}
-<section className="mt-10 mb-16">
-  <div className="container mx-auto px-4">
-    <h2 className="text-xl font-bold mb-4">More Ways We Can Help Naples Homeowners</h2>
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {[
-        "Bathroom Safety Installations for Seniors",
-        "Hardwood & Engineered Wood Floors",
-        "Room Additions",
-        "Garage Conversions",
-        "Outdoor Kitchen Installation",
-        "Patio & Lanai Remodeling",
-        "Interior Painting",
-        "Cabinet Installation & Refacing",
-        "Countertop Installation",
-        "Drywall Installation & Repair",
-        "Baseboard & Trim Work",
-        "Waterproofing & Mold Prevention",
-        "Aging-in-Place Modifications"
-      ].map((extraService, index) => (
-        <div key={index} className="border rounded-xl p-4 shadow-sm bg-gray-50">
-          <h3 className="text-base font-medium">{extraService}</h3>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
+
+        <section className="mt-10 mb-16">
+          <div className="container mx-auto px-4">
+            <h2 className="text-xl font-bold mb-4">More Ways We Can Help Naples Homeowners</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {OTHERS.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  className="block border rounded-xl p-4 shadow-sm bg-gray-50 transition-colors hover:border-primary"
+                >
+                  <h3 className="text-base font-medium">{service.name}</h3>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-8 text-center">
+              <Link href="/services" className="inline-flex">
+                <Button size="lg" variant="outline">
+                  View all {services.length} services
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section id="about" className="py-16 bg-gray-100">
           <div className="container mx-auto px-4 flex flex-col md:flex-row items-center">
             <div className="md:w-1/2 mb-8 md:mb-0">
@@ -274,37 +206,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="container mx-auto px-4">
-          <div className="grid gap-8 text-center sm:grid-cols-3 sm:text-left">
-            <div>
-              <p className="font-semibold">Clever Builders LLC</p>
-              <p className="text-sm text-gray-300">Certified General Contractor</p>
-              <p className="text-sm text-gray-300">License No. CGC1538203</p>
-            </div>
-            <div>
-              <p className="font-semibold">Service Area</p>
-              <p className="text-sm text-gray-300">
-                Naples, Marco Island, Bonita Springs, Immokalee, and all of Collier County, Florida
-              </p>
-              <p className="text-sm text-gray-300">Service-area business. We come to you.</p>
-            </div>
-            <div>
-              <p className="font-semibold">Contact</p>
-              <p className="text-sm text-gray-300">
-                <a href="tel:239-200-1991" className="hover:underline">
-                  (239) 200-1991
-                </a>
-              </p>
-              <p className="mt-2 text-sm text-gray-300">By appointment</p>
-              <p className="text-sm text-gray-300">Calls answered 8am to 8pm, seven days a week</p>
-            </div>
-          </div>
-          <p className="mt-8 border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
-            &copy; {new Date().getFullYear()} Clever Builders LLC. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

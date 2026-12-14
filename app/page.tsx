@@ -98,9 +98,11 @@ export default function Home() {
           </svg>
 
           <div className="container relative z-10 mx-auto px-4 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">Transform Your Space with Expert Craftsmanship</h1>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6">Transform Your Space with Expert Craftsmanship in Naples, FL</h1>
             <p className="text-xl mb-2 max-w-2xl mx-auto">
-              20 years of construction experience bringing modern, sleek, and functional designs to life.
+              Felix Gonzalez remodels kitchens, bathrooms, and whole interiors throughout Naples, Marco Island, and
+              Collier County. Call and you talk to the contractor who will be on your job &mdash; most calls are returned
+              the same day.
             </p>
             <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-8">
               Reliable, built to Perfection
@@ -110,12 +112,20 @@ export default function Home() {
               Start Your Project
               </Button>
             </a>
+            <p className="mt-6 text-sm text-gray-700">
+              Certified General Contractor CGC1538203 &middot; Licensed &amp; insured &middot; 20 years of construction
+              experience
+            </p>
           </div>
         </section>
 
         <section id="services" className="py-16 bg-white">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold mb-12 text-center">Our Services</h2>
+            <h2 className="text-3xl font-bold mb-4 text-center">Our Services in Naples &amp; Collier County</h2>
+            <p className="mb-12 text-center text-gray-600 max-w-2xl mx-auto">
+              Remodeling and renovation work for homes and commercial spaces across Naples, Marco Island, Bonita
+              Springs, and the rest of Collier County.
+            </p>
             <div className="grid md:grid-cols-3 gap-8">
              {[
       "Kitchen Remodeling",
@@ -133,29 +143,33 @@ export default function Home() {
                   <h3 className="text-xl font-semibold mb-4">{service}</h3>
                   <p className="text-gray-600">
                     {service === "Kitchen Remodeling" &&
-                      "Create your dream kitchen with our expert remodeling services."}
+                      "Full kitchen remodels for Naples homes \u2014 cabinets, countertops, tile, and layout changes."}
                     {service === "Bathroom Remodeling" &&
-                      "Transform your bathroom into a relaxing oasis with our remodeling expertise."}
+                      "Bathroom remodels across Collier County, including walk-in and curbless showers."}
                     {service === "Custom Showers" &&
-                      "Design and install a custom shower that perfectly fits your style and needs."}
+                      "Custom tile showers built to fit your space, including low-threshold and grab-bar installs."}
                     {service === "Tile Installation" &&
-                      "Enhance your space with our professional and precise tile installation."}
+                      "Precise floor, wall, and shower tile installation throughout Naples."}
                     {service === "Vinyl & Laminate Flooring" &&
-                      "Upgrade your floors with durable and stylish vinyl and laminate options."}
+                      "Durable vinyl and laminate flooring suited to Southwest Florida humidity."}
                     {service === "Electrical Upgrades & Rewiring" &&
-                      "Ensure your home's safety and efficiency with our electrical upgrade services."}
+                      "Electrical work required by your remodel, performed by licensed electrical subcontractors we coordinate."}
                     {service === "Plumbing Upgrades & Repairs" &&
-                      "Keep your plumbing system in top shape with our expert upgrades and repairs."}
+                      "Plumbing changes required by your remodel, performed by licensed plumbing subcontractors we coordinate."}
                   </p>
                 </div>
               ))}
             </div>
+            <p className="mt-8 text-center text-sm text-gray-500 max-w-2xl mx-auto">
+              As a Certified General Contractor, Clever Builders LLC manages your project end to end. Electrical and
+              plumbing scopes are performed by independently licensed subcontractors under our supervision.
+            </p>
           </div>
         </section>
 {/* Additional Services Section */}
 <section className="mt-10 mb-16">
   <div className="container mx-auto px-4">
-    <h2 className="text-xl font-bold mb-4">More Ways We Can Help</h2>
+    <h2 className="text-xl font-bold mb-4">More Ways We Can Help Naples Homeowners</h2>
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {[
         "Bathroom Safety Installations for Seniors",
@@ -188,8 +202,8 @@ export default function Home() {
               <h2 className="text-3xl font-bold mb-6">Meet Felix Gonzalez</h2>
               <p className="text-lg mb-4">
                 With 20 years of construction experience, Felix brings unparalleled expertise to every project.
-                Specializing in interior remodels for both residential and commercial spaces, he transforms ordinary
-                rooms into extraordinary living areas.
+                Based in Naples, he specializes in interior remodels for both residential and commercial spaces
+                across Collier County, from single-room updates to full renovations.
               </p>
               <p className="text-lg">
                 His focus on modern, sleek, and functional designs ensures that your space not only looks beautiful but
@@ -201,7 +215,7 @@ export default function Home() {
 
         <section id="projects" className="py-16 bg-white">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold mb-12 text-center">Our Projects</h2>
+            <h2 className="text-3xl font-bold mb-12 text-center">Recent Projects in Naples</h2>
             <div className="grid md:grid-cols-3 gap-8">
               {[1, 2, 3].map((_, index) => (
                 <div key={index} className="overflow-hidden rounded-lg shadow-lg">
@@ -228,7 +242,7 @@ export default function Home() {
 
         <section className="py-16 bg-gray-100">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold mb-12 text-center">What Our Clients Say</h2>
+            <h2 className="text-3xl font-bold mb-12 text-center">What Our Naples Clients Say</h2>
             <div className="grid md:grid-cols-2 gap-8">
               {[
                 {
@@ -251,16 +265,42 @@ export default function Home() {
 
         <section id="contact" className="py-16 bg-white">
           <div className="container mx-auto px-4 max-w-md">
-            <h2 className="text-3xl font-bold mb-8 text-center">Get in Touch</h2>
+            <h2 className="text-3xl font-bold mb-2 text-center">Get in Touch</h2>
+            <p className="mb-8 text-center text-gray-600">
+              Serving Naples and all of Collier County. Call (239) 200-1991 or send a message below.
+            </p>
             <EmailForm />
           </div>
         </section>
       </main>
 
-      <footer className="bg-gray-900 text-white py-8">
-        <div className="container mx-auto px-4 text-center">
-          <p>&copy; {new Date().getFullYear()} Clever Builders LLC. </p>
-          <p> License No. CGC1538203. All rights reserved.</p>
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid gap-8 text-center sm:grid-cols-3 sm:text-left">
+            <div>
+              <p className="font-semibold">Clever Builders LLC</p>
+              <p className="text-sm text-gray-300">Certified General Contractor</p>
+              <p className="text-sm text-gray-300">License No. CGC1538203</p>
+            </div>
+            <div>
+              <p className="font-semibold">Service Area</p>
+              <p className="text-sm text-gray-300">
+                Naples, Marco Island, Bonita Springs, Immokalee, and all of Collier County, Florida
+              </p>
+              <p className="text-sm text-gray-300">Service-area business &mdash; we come to you.</p>
+            </div>
+            <div>
+              <p className="font-semibold">Contact</p>
+              <p className="text-sm text-gray-300">
+                <a href="tel:239-200-1991" className="hover:underline">
+                  (239) 200-1991
+                </a>
+              </p>
+            </div>
+          </div>
+          <p className="mt-8 border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
+            &copy; {new Date().getFullYear()} Clever Builders LLC. All rights reserved.
+          </p>
         </div>
       </footer>
     </div>

@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),
+    { url: `${SITE_URL}/bonita-springs`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${SITE_URL}/services`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 },
     ...services.map((s) => ({
       url: `${SITE_URL}/services/${s.slug}`,

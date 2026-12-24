@@ -26,6 +26,20 @@ const BASE = !arg ? LOCAL : arg === "--prod" ? PROD : arg.replace(/\/$/, "")
 // A crawl that finds fewer links than this is a broken crawl, not a clean site.
 const MIN_EXPECTED_LINKS = 20
 
+// URLs retired in the 2026-12 keyword re-architecture. They were live and in the
+// submitted sitemap, so each MUST 301 to its replacement, never 404.
+const RETIRED = [
+  ["/kitchen-and-bath-remodeling", "/kitchen-remodeling"],
+  ["/flooring-installation", "/flooring"],
+  ["/aging-in-place-contractor", "/bathroom-remodeling"],
+  ["/home-repairs-and-finishes", "/painting-and-drywall"],
+  ["/windows-electrical-plumbing", "/plumbing-and-electrical"],
+  ["/services/vinyl-laminate-flooring", "/services/luxury-vinyl-plank"],
+  ["/services/hurricane-impact-windows-doors", "/services/impact-windows"],
+  ["/services/closets-built-in-storage", "/services/closet-organizer"],
+  ["/services/pool-bath-outdoor-shower", "/services/pool-bath"],
+]
+
 function slugsFromSource() {
   const src = readFileSync(new URL("../lib/services.ts", import.meta.url), "utf8")
   return [...src.matchAll(/"slug": "([a-z-]+)"/g)].map((m) => m[1])
@@ -43,6 +57,18 @@ function categoryOf(slug) {
   const block = src.split(`"slug": "${slug}"`)[1] || ""
   const m = block.match(/"category": "([^"]+)"/)
   return m ? m[1] : null
+}
+
+async function fetchRaw(path) {
+  try {
+    const res = await fetch(BASE + path, {
+      headers: { "User-Agent": "link-checker" },
+      redirect: "manual",
+    })
+    return { status: res.status, location: res.headers.get("location") }
+  } catch (err) {
+    return { status: 0, location: null, error: err.message }
+  }
 }
 
 async function fetchPage(path) {
@@ -137,7 +163,25 @@ async function main() {
     }
   }
 
+  // Retired URLs must redirect, not 404.
+  const badRedirects = []
+  for (const [from, to] of RETIRED) {
+    const { status, location } = await fetchRaw(from)
+    if (status !== 301 && status !== 308) {
+      badRedirects.push(`${from} returned ${status || "ERR"}, expected 301`)
+    } else if (location && !location.replace(/^https?:\/\/[^/]+/, "").startsWith(to)) {
+      badRedirects.push(`${from} -> ${location}, expected ${to}`)
+    }
+  }
+
   let failed = false
+
+  if (badRedirects.length) {
+    failed = true
+    console.error(red(`${badRedirects.length} retired URL(s) not redirecting correctly:`))
+    for (const b of badRedirects) console.error(`  ${b}`)
+    console.error("")
+  }
 
   if (unreachable.length) {
     failed = true
@@ -182,7 +226,8 @@ async function main() {
   console.log(green(`PASS: ${internal.length} internal links resolve 200 across ${pages.length} pages`))
   console.log(green(`PASS: all ${hubList.length} hubs linked from the homepage`))
   console.log(green(`PASS: all ${slugs.length} service pages listed on their hub`))
-  console.log(green(`PASS: all ${slugs.length} service pages link back up to their hub\n`))
+  console.log(green(`PASS: all ${slugs.length} service pages link back up to their hub`))
+  console.log(green(`PASS: all ${RETIRED.length} retired URLs 301 to their replacement\n`))
 }
 
 main()

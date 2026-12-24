@@ -15,13 +15,13 @@ export type Service = {
   scopeNote?: string
 }
 
-export const SERVICE_CATEGORIES = ["Kitchen & Bath", "Flooring & Surfaces", "Systems", "Accessibility & Aging in Place", "Additions & Conversions", "Outdoor Living", "Finishes & Repairs"]
+export const SERVICE_CATEGORIES = ["Kitchen Remodeling", "Bathroom Remodeling", "Flooring", "Plumbing & Electrical", "Home Additions & Conversions", "Outdoor Living", "Painting & Drywall", "Countertops & Cabinets", "Impact Windows & Doors", "Closets & Storage"]
 
 export const services: Service[] = [
   {
     "slug": "kitchen-remodeling",
     "name": "Kitchen Remodeling",
-    "category": "Kitchen & Bath",
+    "category": "Kitchen Remodeling",
     "title": "Kitchen Remodeling in Naples, FL | Clever Builders LLC",
     "metaDescription": "Full kitchen remodels in Naples and Collier County. Cabinets, countertops, tile, lighting, and layout changes by a licensed general contractor. Call (239) 200-1991.",
     "intro": "A kitchen remodel is usually the largest interior project a Naples homeowner takes on, and it is the one where sequencing matters most. Clever Builders handles the whole job under one contract: demolition, any framing changes, cabinets, counters, tile, and the final punch list. You deal with Felix Gonzalez directly rather than a rotating cast of project managers.",
@@ -56,7 +56,7 @@ export const services: Service[] = [
   {
     "slug": "bathroom-remodeling",
     "name": "Bathroom Remodeling",
-    "category": "Kitchen & Bath",
+    "category": "Bathroom Remodeling",
     "title": "Bathroom Remodeling in Naples, FL | Clever Builders LLC",
     "metaDescription": "Bathroom remodels across Naples and Collier County, from guest baths to full primary suites. Licensed general contractor, CGC1538203. Call (239) 200-1991.",
     "intro": "Bathrooms are small rooms with a high concentration of trades, which is why they go wrong more often than larger projects. Clever Builders remodels guest baths, primary suites, and pool baths throughout Naples, managing the tile, waterproofing, fixtures, and subcontractor scheduling so the room comes back together in one continuous run rather than in stops and starts.",
@@ -91,7 +91,7 @@ export const services: Service[] = [
   {
     "slug": "custom-showers",
     "name": "Custom Showers",
-    "category": "Kitchen & Bath",
+    "category": "Bathroom Remodeling",
     "title": "Custom Shower Installation in Naples, FL | Clever Builders LLC",
     "metaDescription": "Custom tile showers built in Naples and Collier County. Curbless, low-threshold, and frameless glass showers by a licensed general contractor. Call (239) 200-1991.",
     "intro": "A custom shower is built, not purchased. The pan is sloped on site, the walls are waterproofed before a single tile goes up, and the niches and benches are framed to the dimensions of the room rather than to a catalog. Clever Builders builds custom showers throughout Naples, including curbless and low-threshold designs for homeowners planning to stay in the house.",
@@ -126,7 +126,7 @@ export const services: Service[] = [
   {
     "slug": "tile-installation",
     "name": "Tile Installation",
-    "category": "Flooring & Surfaces",
+    "category": "Flooring",
     "title": "Tile Installation in Naples, FL | Clever Builders LLC",
     "metaDescription": "Professional floor, wall, and shower tile installation in Naples and Collier County. Large-format, porcelain, and natural stone. Call (239) 200-1991.",
     "intro": "Tile is the default floor in Southwest Florida and the detail that most visibly separates careful work from rushed work. Clever Builders installs floor, wall, and shower tile across Naples, including large-format porcelain, natural stone, and mosaic, with attention to the parts nobody photographs: substrate flatness, layout planning, and movement joints.",
@@ -151,17 +151,17 @@ export const services: Service[] = [
       }
     ],
     "related": [
-      "vinyl-laminate-flooring",
+      "luxury-vinyl-plank",
       "hardwood-flooring",
       "custom-showers",
       "bathroom-remodeling"
     ]
   },
   {
-    "slug": "vinyl-laminate-flooring",
-    "name": "Vinyl & Laminate Flooring",
-    "category": "Flooring & Surfaces",
-    "title": "Vinyl & Laminate Flooring in Naples, FL | Clever Builders LLC",
+    "slug": "luxury-vinyl-plank",
+    "name": "Luxury Vinyl Plank Flooring",
+    "category": "Flooring",
+    "title": "Luxury Vinyl Plank Flooring in Naples, FL | Clever Builders LLC",
     "metaDescription": "Luxury vinyl plank and laminate flooring installed in Naples and Collier County. Waterproof options suited to Florida humidity. Call (239) 200-1991.",
     "intro": "Luxury vinyl plank has largely replaced laminate in Naples homes for one reason: it tolerates water. Clever Builders installs LVP and laminate throughout Collier County, including the underlayment, moisture barrier, and transition details that determine whether a floating floor stays flat and quiet.",
     "includes": [
@@ -195,7 +195,7 @@ export const services: Service[] = [
   {
     "slug": "electrical-upgrades",
     "name": "Electrical Upgrades & Rewiring",
-    "category": "Systems",
+    "category": "Plumbing & Electrical",
     "title": "Electrical Upgrades & Rewiring in Naples, FL | Clever Builders LLC",
     "metaDescription": "Remodel-related electrical upgrades in Naples and Collier County, performed by licensed electrical subcontractors under general contractor supervision. Call (239) 200-1991.",
     "scopeNote": "Clever Builders LLC is a Certified General Contractor. Electrical work is performed by independently licensed electrical subcontractors working under our supervision and our permit.",
@@ -231,7 +231,7 @@ export const services: Service[] = [
   {
     "slug": "plumbing-upgrades",
     "name": "Plumbing Upgrades & Repairs",
-    "category": "Systems",
+    "category": "Plumbing & Electrical",
     "title": "Plumbing Upgrades & Repairs in Naples, FL | Clever Builders LLC",
     "metaDescription": "Remodel-related plumbing in Naples and Collier County, performed by licensed plumbing subcontractors under general contractor supervision. Call (239) 200-1991.",
     "scopeNote": "Clever Builders LLC is a Certified General Contractor. Plumbing work is performed by independently licensed plumbing subcontractors working under our supervision and our permit.",
@@ -267,7 +267,7 @@ export const services: Service[] = [
   {
     "slug": "bathroom-safety-seniors",
     "name": "Bathroom Safety Installations for Seniors",
-    "category": "Accessibility & Aging in Place",
+    "category": "Bathroom Remodeling",
     "title": "Senior Bathroom Safety Installation in Naples, FL | Clever Builders LLC",
     "metaDescription": "Bathroom safety modifications for seniors in Naples and Collier County. Grab bars, curbless showers, comfort-height fixtures, and better lighting. Call (239) 200-1991.",
     "intro": "More falls happen in the bathroom than anywhere else in the house, and most of the fixes are modest construction rather than medical equipment. Clever Builders installs bathroom safety modifications throughout Naples: anchored grab bars, slip-resistant floors, low or zero threshold showers, comfort-height toilets, and lighting that works at three in the morning.",
@@ -303,7 +303,7 @@ export const services: Service[] = [
   {
     "slug": "hardwood-flooring",
     "name": "Hardwood & Engineered Wood Floors",
-    "category": "Flooring & Surfaces",
+    "category": "Flooring",
     "title": "Hardwood & Engineered Wood Flooring in Naples, FL | Clever Builders LLC",
     "metaDescription": "Engineered and solid hardwood flooring installed in Naples and Collier County, selected for Southwest Florida humidity. Call (239) 200-1991.",
     "intro": "Wood floors behave differently in Southwest Florida than they do up north, and the product that works in a Michigan house is often the wrong choice here. Clever Builders installs engineered and solid hardwood in Naples homes, with the acclimation and moisture testing that keep boards from cupping once the humidity swings.",
@@ -329,7 +329,7 @@ export const services: Service[] = [
       }
     ],
     "related": [
-      "vinyl-laminate-flooring",
+      "luxury-vinyl-plank",
       "tile-installation",
       "baseboard-trim-work",
       "whole-home-remodeling"
@@ -338,7 +338,7 @@ export const services: Service[] = [
   {
     "slug": "room-additions",
     "name": "Room Additions",
-    "category": "Additions & Conversions",
+    "category": "Home Additions & Conversions",
     "title": "Room Additions in Naples, FL | Clever Builders LLC",
     "metaDescription": "Room additions in Naples and Collier County. Bedrooms, offices, and expanded living space built under permit by a licensed general contractor. Call (239) 200-1991.",
     "intro": "A room addition is the point where a remodel becomes real construction: foundation, framing, roof tie-in, and a permit set that has to survive Collier County review. Clever Builders builds additions in Naples from the slab up, including the design coordination and engineering that has to happen before anyone breaks ground.",
@@ -367,13 +367,13 @@ export const services: Service[] = [
       "mother-in-law-suite",
       "garage-conversions",
       "whole-home-remodeling",
-      "hurricane-impact-windows-doors"
+      "impact-windows"
     ]
   },
   {
     "slug": "garage-conversions",
     "name": "Garage Conversions",
-    "category": "Additions & Conversions",
+    "category": "Home Additions & Conversions",
     "title": "Garage Conversion in Naples, FL | Clever Builders LLC",
     "metaDescription": "Garage conversions in Naples and Collier County. Turn a garage into a bedroom, office, gym, or in-law suite under permit. Call (239) 200-1991.",
     "intro": "Converting a garage is the least expensive way to add conditioned square footage, because the slab, walls, and roof already exist. Clever Builders converts garages across Naples into bedrooms, offices, gyms, and guest suites, handling the insulation, egress, and climate control that turn an unconditioned box into a room that is comfortable in August.",
@@ -402,7 +402,7 @@ export const services: Service[] = [
       "room-additions",
       "mother-in-law-suite",
       "whole-home-remodeling",
-      "closets-built-in-storage"
+      "closet-organizer"
     ]
   },
   {
@@ -435,7 +435,7 @@ export const services: Service[] = [
     ],
     "related": [
       "patio-lanai-remodeling",
-      "pool-bath-outdoor-shower",
+      "pool-bath",
       "countertop-installation",
       "electrical-upgrades"
     ]
@@ -470,15 +470,15 @@ export const services: Service[] = [
     ],
     "related": [
       "outdoor-kitchens",
-      "pool-bath-outdoor-shower",
+      "pool-bath",
       "tile-installation",
-      "hurricane-impact-windows-doors"
+      "impact-windows"
     ]
   },
   {
     "slug": "interior-painting",
     "name": "Interior Painting",
-    "category": "Finishes & Repairs",
+    "category": "Painting & Drywall",
     "title": "Interior Painting in Naples, FL | Clever Builders LLC",
     "metaDescription": "Interior painting in Naples and Collier County, with proper prep, repair, and coatings suited to Florida humidity. Call (239) 200-1991.",
     "intro": "Paint is mostly preparation. Clever Builders paints interiors across Naples as part of larger remodels and as standalone work, which means patching, caulking, and priming get the same attention as the finish coats. The difference shows at the lines and in how the wall looks in three years.",
@@ -513,7 +513,7 @@ export const services: Service[] = [
   {
     "slug": "cabinet-installation-refacing",
     "name": "Cabinet Installation & Refacing",
-    "category": "Kitchen & Bath",
+    "category": "Countertops & Cabinets",
     "title": "Cabinet Installation & Refacing in Naples, FL | Clever Builders LLC",
     "metaDescription": "New cabinet installation and cabinet refacing in Naples and Collier County. Kitchens, baths, laundry, and built-ins. Call (239) 200-1991.",
     "intro": "Refacing and replacing are two different projects with two different price tags, and the right answer depends on the condition of the boxes you already have. Clever Builders installs new cabinetry and refaces existing cabinets throughout Naples, and will tell you plainly which one your kitchen actually warrants.",
@@ -541,14 +541,14 @@ export const services: Service[] = [
     "related": [
       "kitchen-remodeling",
       "countertop-installation",
-      "closets-built-in-storage",
+      "closet-organizer",
       "laundry-room-remodeling"
     ]
   },
   {
     "slug": "countertop-installation",
     "name": "Countertop Installation",
-    "category": "Kitchen & Bath",
+    "category": "Countertops & Cabinets",
     "title": "Countertop Installation in Naples, FL | Clever Builders LLC",
     "metaDescription": "Quartz, granite, and solid surface countertop installation in Naples and Collier County. Templating, fabrication, and install. Call (239) 200-1991.",
     "intro": "Countertops are the most visible surface in a kitchen and the least forgiving of a cabinet run that is out of level. Clever Builders installs quartz, granite, and solid surface counters across Naples, coordinating templating and fabrication so the seams land where they should and the overhangs are actually supported.",
@@ -583,7 +583,7 @@ export const services: Service[] = [
   {
     "slug": "drywall-installation-repair",
     "name": "Drywall Installation & Repair",
-    "category": "Finishes & Repairs",
+    "category": "Painting & Drywall",
     "title": "Drywall Installation & Repair in Naples, FL | Clever Builders LLC",
     "metaDescription": "Drywall installation, patching, and texture matching in Naples and Collier County. Water damage repair and full rooms. Call (239) 200-1991.",
     "intro": "Drywall work is judged entirely on whether you can see where it happened. Clever Builders hangs, finishes, and repairs drywall throughout Naples, from single patches after a leak to full rooms during a remodel, with texture matching that blends into the surrounding wall rather than announcing itself.",
@@ -618,7 +618,7 @@ export const services: Service[] = [
   {
     "slug": "baseboard-trim-work",
     "name": "Baseboard & Trim Work",
-    "category": "Finishes & Repairs",
+    "category": "Painting & Drywall",
     "title": "Baseboard & Trim Installation in Naples, FL | Clever Builders LLC",
     "metaDescription": "Baseboard, casing, crown molding, and trim carpentry in Naples and Collier County. Call (239) 200-1991.",
     "intro": "Trim is the finish layer that makes a remodel look finished. Clever Builders installs baseboard, door and window casing, crown molding, and custom millwork throughout Naples, with the caulking and filling that make joints disappear instead of opening up a season later.",
@@ -646,14 +646,14 @@ export const services: Service[] = [
     "related": [
       "interior-painting",
       "drywall-installation-repair",
-      "closets-built-in-storage",
+      "closet-organizer",
       "hardwood-flooring"
     ]
   },
   {
     "slug": "waterproofing-mold-prevention",
     "name": "Waterproofing & Mold Prevention",
-    "category": "Finishes & Repairs",
+    "category": "Bathroom Remodeling",
     "title": "Waterproofing & Mold Prevention in Naples, FL | Clever Builders LLC",
     "metaDescription": "Construction waterproofing and moisture control in Naples and Collier County. Shower assemblies, wet walls, and ventilation done right. Call (239) 200-1991.",
     "scopeNote": "This is construction waterproofing and moisture control performed as part of remodeling work. Mold assessment and mold remediation are separately licensed services in Florida, and we refer those to a licensed mold assessor or remediator.",
@@ -689,7 +689,7 @@ export const services: Service[] = [
   {
     "slug": "aging-in-place-modifications",
     "name": "Aging-in-Place Modifications",
-    "category": "Accessibility & Aging in Place",
+    "category": "Bathroom Remodeling",
     "title": "Aging-in-Place Modifications in Naples, FL | Clever Builders LLC",
     "metaDescription": "Aging-in-place home modifications in Naples and Collier County. Accessible bathrooms, widened doorways, ramps, and safer layouts. Call (239) 200-1991.",
     "intro": "Aging in place is a construction decision made ahead of need. Clever Builders modifies Naples homes so they keep working as mobility changes: accessible bathrooms, wider doorways, level entries, better lighting, and hardware that does not require a strong grip. The work is ordinary remodeling, done with a specific outcome in mind.",
@@ -725,7 +725,7 @@ export const services: Service[] = [
   {
     "slug": "tub-to-shower-conversion",
     "name": "Tub to Walk-In Shower Conversion",
-    "category": "Accessibility & Aging in Place",
+    "category": "Bathroom Remodeling",
     "title": "Tub to Walk-In Shower Conversion in Naples, FL | Clever Builders LLC",
     "metaDescription": "Convert a tub to a walk-in or curbless shower in Naples and Collier County. Licensed general contractor, CGC1538203. Call (239) 200-1991.",
     "intro": "Stepping over a tub wall is the single most common reason Naples homeowners call us about a bathroom. Converting that tub to a walk-in shower removes the obstacle entirely, and in most bathrooms it also makes the room feel larger. Clever Builders handles these conversions start to finish, typically in under two weeks.",
@@ -761,7 +761,7 @@ export const services: Service[] = [
   {
     "slug": "whole-home-remodeling",
     "name": "Whole Home Remodeling",
-    "category": "Additions & Conversions",
+    "category": "Home Additions & Conversions",
     "title": "Whole Home Remodeling in Naples, FL | Clever Builders LLC",
     "metaDescription": "Whole home remodeling in Naples and Collier County. Full interior renovations managed end to end by a licensed general contractor. Call (239) 200-1991.",
     "intro": "A whole home remodel is a sequencing problem more than a construction problem. Clever Builders renovates entire Naples homes, often for buyers who just closed on a property built in the 1980s or 1990s and want everything addressed in one continuous run rather than room by room over several years.",
@@ -797,7 +797,7 @@ export const services: Service[] = [
   {
     "slug": "condo-remodeling",
     "name": "Condo Remodeling",
-    "category": "Additions & Conversions",
+    "category": "Home Additions & Conversions",
     "title": "Condo Remodeling in Naples, FL | Clever Builders LLC",
     "metaDescription": "Condo renovations in Naples and Collier County. Association approvals, sound requirements, and building rules handled. Call (239) 200-1991.",
     "intro": "Remodeling a Naples condo involves a second approval process that single-family work does not: the association. Clever Builders renovates condominiums throughout Collier County and handles the architectural review packet, the certificate of insurance, the building's work-hour restrictions, and the elevator scheduling alongside the actual construction.",
@@ -826,13 +826,13 @@ export const services: Service[] = [
       "whole-home-remodeling",
       "kitchen-remodeling",
       "bathroom-remodeling",
-      "vinyl-laminate-flooring"
+      "luxury-vinyl-plank"
     ]
   },
   {
     "slug": "grab-bar-installation",
     "name": "Grab Bar Installation",
-    "category": "Accessibility & Aging in Place",
+    "category": "Bathroom Remodeling",
     "title": "Grab Bar Installation in Naples, FL | Clever Builders LLC",
     "metaDescription": "Properly anchored grab bar installation in Naples and Collier County. Secured to framing or added blocking, not just tile. Call (239) 200-1991.",
     "intro": "A grab bar is only as strong as what sits behind the wall. Clever Builders installs grab bars throughout Naples anchored into framing or into blocking we add, so the bar holds under the sudden full-body load it exists for rather than the gentle pull it gets tested with.",
@@ -867,7 +867,7 @@ export const services: Service[] = [
   {
     "slug": "doorway-widening",
     "name": "Doorway Widening",
-    "category": "Accessibility & Aging in Place",
+    "category": "Bathroom Remodeling",
     "title": "Doorway Widening in Naples, FL | Clever Builders LLC",
     "metaDescription": "Doorway widening for wheelchair and walker access in Naples and Collier County. Framing, drywall, and trim finished to match. Call (239) 200-1991.",
     "intro": "A standard interior door leaves about 30 inches of clear opening once the door and stops are accounted for, which is not enough for a wheelchair and tight for a walker. Clever Builders widens doorways in Naples homes to 32 or 36 inches of actual clear passage and finishes the opening so it looks original rather than modified.",
@@ -900,10 +900,10 @@ export const services: Service[] = [
     ]
   },
   {
-    "slug": "hurricane-impact-windows-doors",
-    "name": "Hurricane Impact Windows & Doors",
-    "category": "Systems",
-    "title": "Hurricane Impact Window & Door Installation in Naples, FL | Clever Builders LLC",
+    "slug": "impact-windows",
+    "name": "Hurricane Impact Windows",
+    "category": "Impact Windows & Doors",
+    "title": "Hurricane Impact Window Installation in Naples, FL | Clever Builders LLC",
     "metaDescription": "Impact-rated window and door installation in Naples and Collier County, permitted and installed to product approval. Call (239) 200-1991.",
     "scopeNote": "Impact products are installed to the manufacturer's Florida Product Approval and the conditions of the issued permit. Engineering and product approvals are provided by the manufacturer and, where required, a licensed engineer.",
     "intro": "Collier County sits in a wind-borne debris region, which means replacement windows and doors have to be impact rated and installed exactly as their product approval specifies. Clever Builders installs impact windows, sliders, and entry doors across Naples, pulling the permit and installing to the approval so the work passes inspection and performs in a storm.",
@@ -938,7 +938,7 @@ export const services: Service[] = [
   {
     "slug": "laundry-room-remodeling",
     "name": "Laundry Room Remodeling",
-    "category": "Kitchen & Bath",
+    "category": "Closets & Storage",
     "title": "Laundry Room Remodeling in Naples, FL | Clever Builders LLC",
     "metaDescription": "Laundry room remodels and relocations in Naples and Collier County. Cabinets, counters, sinks, and ventilation. Call (239) 200-1991.",
     "intro": "Laundry rooms in Naples homes are often an afterthought: a closet off the garage with no counter and no storage. Clever Builders remodels and relocates laundry rooms across Collier County, adding folding surface, cabinetry, a sink, and the ventilation that keeps the room from pushing humidity into the rest of the house.",
@@ -967,15 +967,15 @@ export const services: Service[] = [
     "related": [
       "cabinet-installation-refacing",
       "plumbing-upgrades",
-      "closets-built-in-storage",
+      "closet-organizer",
       "aging-in-place-modifications"
     ]
   },
   {
-    "slug": "closets-built-in-storage",
-    "name": "Closets & Built-In Storage",
-    "category": "Finishes & Repairs",
-    "title": "Custom Closets & Built-In Storage in Naples, FL | Clever Builders LLC",
+    "slug": "closet-organizer",
+    "name": "Closet Organizers & Custom Closets",
+    "category": "Closets & Storage",
+    "title": "Closet Organizers & Custom Closets in Naples, FL | Clever Builders LLC",
     "metaDescription": "Custom closet systems and built-in storage in Naples and Collier County. Walk-ins, reach-ins, pantries, and built-in cabinetry. Call (239) 200-1991.",
     "intro": "Storage is where square footage is either used or wasted. Clever Builders builds custom closets and built-in storage throughout Naples: walk-in systems, reach-in conversions, pantries, window seats, and built-in cabinetry sized to the room rather than assembled from a kit.",
     "includes": [
@@ -1010,7 +1010,7 @@ export const services: Service[] = [
   {
     "slug": "mother-in-law-suite",
     "name": "Mother-in-Law Suite Additions",
-    "category": "Additions & Conversions",
+    "category": "Home Additions & Conversions",
     "title": "Mother-in-Law Suite Construction in Naples, FL | Clever Builders LLC",
     "metaDescription": "In-law suite additions and conversions in Naples and Collier County. Private bedroom, bath, and living space built under permit. Call (239) 200-1991.",
     "intro": "Multigenerational living is common in Collier County, often because an aging parent is moving closer to family. Clever Builders builds in-law suites in Naples as additions, garage conversions, or reconfigurations of existing space, with a private bedroom, full accessible bathroom, and in many cases a kitchenette and separate entrance.",
@@ -1044,10 +1044,10 @@ export const services: Service[] = [
     ]
   },
   {
-    "slug": "pool-bath-outdoor-shower",
-    "name": "Pool Bath & Outdoor Shower",
+    "slug": "pool-bath",
+    "name": "Pool Baths",
     "category": "Outdoor Living",
-    "title": "Pool Bath & Outdoor Shower Construction in Naples, FL | Clever Builders LLC",
+    "title": "Pool Bath Construction in Naples, FL | Clever Builders LLC",
     "metaDescription": "Pool bath additions and outdoor showers built in Naples and Collier County, with materials chosen for sun and salt air. Call (239) 200-1991.",
     "intro": "A pool bath keeps wet feet out of the house, which in a Naples home with light flooring is worth more than it sounds. Clever Builders builds pool baths and outdoor showers across Collier County, either as additions off the lanai or by converting an existing bath to open outward.",
     "includes": [
@@ -1077,6 +1077,356 @@ export const services: Service[] = [
       "outdoor-kitchens",
       "bathroom-remodeling",
       "custom-showers"
+    ]
+  },
+  {
+    "slug": "quartz-countertops",
+    "name": "Quartz Countertops",
+    "category": "Countertops & Cabinets",
+    "title": "Quartz Countertops in Naples, FL | Clever Builders LLC",
+    "metaDescription": "Quartz countertop fabrication and installation in Naples and Collier County. Templating, seam planning, and supported overhangs. Call (239) 200-1991.",
+    "intro": "Quartz has become the default counter in Naples kitchens because it needs no sealing and arrives consistent, slab to slab. Clever Builders templates, fabricates, and installs quartz counters across Collier County, planning the seams and the support before the stone is cut rather than discovering the problem on install day.",
+    "includes": [
+      "Laser templating once cabinets are set and level",
+      "Slab selection and seam placement planned around sink and range",
+      "Sink, cooktop, and faucet cutouts",
+      "Edge profile selection",
+      "Hidden steel brackets for island overhangs",
+      "Removal and disposal of existing counters",
+      "Matching quartz backsplash or full-height slab"
+    ],
+    "localHeading": "Quartz indoors, not on the lanai",
+    "local": "Quartz is the right choice inside a Naples home and the wrong one outside it. The resin binder that makes quartz non-porous also makes it vulnerable to UV, so a quartz counter on an open lanai will yellow and can warp under direct Southwest Florida sun. For outdoor kitchens we specify granite, quartzite, or porcelain instead. Inside, the detail that matters most is overhang support: anything past about ten inches of unsupported stone needs steel, and a Naples island built for counter seating usually exceeds that.",
+    "faqs": [
+      {
+        "q": "Quartz or granite?",
+        "a": "Quartz needs no sealing and looks more uniform. Granite and quartzite tolerate heat better and are the correct choice outdoors. Indoors it is mostly an appearance decision."
+      },
+      {
+        "q": "How long between template and install?",
+        "a": "Usually one to two weeks for fabrication. The kitchen is without counters during that window, which is normal and worth planning around."
+      }
+    ],
+    "related": [
+      "countertop-installation",
+      "cabinet-installation-refacing",
+      "kitchen-remodeling",
+      "backsplash-installation"
+    ]
+  },
+  {
+    "slug": "backsplash-installation",
+    "name": "Backsplash Installation",
+    "category": "Kitchen Remodeling",
+    "title": "Backsplash Installation in Naples, FL | Clever Builders LLC",
+    "metaDescription": "Kitchen and bath backsplash installation in Naples and Collier County. Tile, mosaic, and full-height slab. Call (239) 200-1991.",
+    "intro": "A backsplash is a small area where every cut sits at eye level, which is why it rewards careful layout far more than expensive tile. Clever Builders installs backsplashes throughout Naples in tile, mosaic, and full-height stone, planning the layout around outlets and the range rather than starting in a corner and hoping.",
+    "includes": [
+      "Tile, mosaic, glass, and natural stone",
+      "Full-height slab backsplash in matching counter material",
+      "Layout planned around outlets, range, and window trim",
+      "Outlet box extension and cover coordination",
+      "Edge trim or mitered returns at terminations",
+      "Grout and sealing",
+      "Removal of existing backsplash"
+    ],
+    "localHeading": "Lay out around the outlets, not the corner",
+    "local": "The giveaway on a rushed backsplash is a row of cut tiles butting awkwardly into outlets, or a sliver cut at the most visible end of the run. We dry-lay the field first so the cuts land where they are least noticeable and the pattern stays centered on the range. In Naples kitchens with a window over the sink, the return into the jamb is the other detail worth getting right, since that is where the eye lands from the dining side.",
+    "faqs": [
+      {
+        "q": "Can a backsplash go over existing tile?",
+        "a": "Technically yes, but the added thickness usually fouls the outlets and the counter return. We almost always recommend removing the old tile first."
+      },
+      {
+        "q": "Full-height slab or tile?",
+        "a": "Slab reads seamless and is easier to clean, and it costs considerably more. Tile gives far more design range. Both work; it is a budget and look decision."
+      }
+    ],
+    "related": [
+      "quartz-countertops",
+      "kitchen-remodeling",
+      "tile-installation",
+      "countertop-installation"
+    ]
+  },
+  {
+    "slug": "walk-in-shower",
+    "name": "Walk-In Showers",
+    "category": "Bathroom Remodeling",
+    "title": "Walk-In Shower Installation in Naples, FL | Clever Builders LLC",
+    "metaDescription": "Walk-in shower installation in Naples and Collier County. Low-threshold and curbless tile showers built to last. Call (239) 200-1991.",
+    "intro": "A walk-in shower is the single most requested change in a Naples bathroom remodel. Clever Builders builds them as real tile showers, with a sloped pan, full waterproofing, and a threshold low enough to step over without thinking, or no threshold at all.",
+    "includes": [
+      "Sloped and waterproofed shower pan",
+      "Low-threshold or fully curbless entry",
+      "Tile walls, floor, niches, and bench",
+      "Linear or center drain placement",
+      "Frameless glass panel or door",
+      "Hand-held shower on a slide bar",
+      "Blocking for grab bars, installed or set for later"
+    ],
+    "localHeading": "Curbless means floor work, not just fixtures",
+    "local": "A genuinely curbless shower needs the floor to drop where the shower sits, which on a Naples slab home means recessing the concrete rather than building the rest of the bathroom up. That decision is made before demolition, not after, because retrofitting it later means starting over. A low-threshold entry at an inch or two achieves most of the same benefit at a fraction of the work, and is what we recommend when the slab makes a true curbless build impractical.",
+    "faqs": [
+      {
+        "q": "Do I need a door?",
+        "a": "Not always. A fixed glass panel with a long enough wet area contains spray without a door, which is easier to clean and easier to walk through."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "Two to three weeks. Mortar and waterproofing cure times cannot be compressed, and the glass is measured only after the tile is finished."
+      }
+    ],
+    "related": [
+      "tub-to-shower-conversion",
+      "custom-showers",
+      "bathroom-remodeling",
+      "grab-bar-installation"
+    ]
+  },
+  {
+    "slug": "bathtub-replacement",
+    "name": "Bathtub Replacement",
+    "category": "Bathroom Remodeling",
+    "title": "Bathtub Replacement in Naples, FL | Clever Builders LLC",
+    "metaDescription": "Bathtub replacement and tub surround installation in Naples and Collier County. Call (239) 200-1991.",
+    "intro": "Replacing a tub sounds like swapping a fixture and rarely is. The surround, the valve, and often the subfloor come into it once the old tub is out. Clever Builders replaces bathtubs across Naples and rebuilds the surround properly rather than caulking over whatever was behind the old one.",
+    "includes": [
+      "Removal and disposal of the existing tub",
+      "New alcove, drop-in, or freestanding tub",
+      "Valve and trim replacement via licensed plumbers",
+      "Tile or solid surround",
+      "Waterproofing behind the surround",
+      "Subfloor repair where water has reached it",
+      "Access panel for the drain where required"
+    ],
+    "localHeading": "What we find behind the old surround",
+    "local": "On Naples homes built in the 1980s and 1990s, the wall behind a tub surround is frequently ordinary drywall with no waterproofing, and after thirty years of Florida humidity it is often soft at the bottom course. That is the real reason a tub swap takes longer than people expect. We open it, let it dry, and rebuild with moisture-resistant board and a proper membrane, because closing it back up damp just moves the repair a few years out.",
+    "faqs": [
+      {
+        "q": "Should I replace the tub or convert to a shower?",
+        "a": "If you never use the tub and nobody in the house bathes a small child, converting is usually the better value. Keeping one tub somewhere in the house is worth considering for resale."
+      },
+      {
+        "q": "Can you install a freestanding tub?",
+        "a": "Yes, though it usually requires relocating the drain and the filler, which on a slab home means concrete work. We price that separately so the choice is clear."
+      }
+    ],
+    "related": [
+      "tub-to-shower-conversion",
+      "bathroom-remodeling",
+      "walk-in-shower",
+      "plumbing-upgrades"
+    ]
+  },
+  {
+    "slug": "house-painting",
+    "name": "House Painting",
+    "category": "Painting & Drywall",
+    "title": "House Painting in Naples, FL | Clever Builders LLC",
+    "metaDescription": "Interior and exterior house painting in Naples and Collier County, with coatings specified for sun and humidity. Call (239) 200-1991.",
+    "intro": "Paint in Southwest Florida is a maintenance item, not a one-time decision. Sun, salt, and humidity work on a finish continuously. Clever Builders paints houses across Naples with the preparation and the coatings that decide whether you repaint in four years or in twelve.",
+    "includes": [
+      "Interior and exterior painting",
+      "Pressure washing and surface preparation",
+      "Stucco crack repair and patching before coating",
+      "Caulking at windows, doors, and trim",
+      "Primer where the substrate or color change requires it",
+      "Elastomeric and acrylic coatings for stucco",
+      "Trim, door, soffit, and fascia work"
+    ],
+    "localHeading": "Elastomeric is not automatically the answer",
+    "local": "Elastomeric coatings are heavily marketed in Southwest Florida because they bridge hairline stucco cracks, and on the right wall they work well. On a wall that is holding moisture, they can trap it and blister, because the coating is far less permeable than the stucco beneath it. The deciding question is whether the wall is dry and why it cracked, which is worth answering before choosing the product. A west-facing Naples wall also takes a different beating than a shaded north elevation, and spending the better coating where the sun actually lands is cheaper than coating everything in it.",
+    "faqs": [
+      {
+        "q": "How often should a Naples house be repainted?",
+        "a": "Exterior stucco typically runs seven to twelve years depending on exposure and the coating used. West and south elevations go first."
+      },
+      {
+        "q": "Do you paint occupied homes?",
+        "a": "Yes. Interior work goes room by room with full masking and daily cleanup so the house stays livable."
+      }
+    ],
+    "related": [
+      "interior-painting",
+      "drywall-installation-repair",
+      "baseboard-trim-work",
+      "waterproofing-mold-prevention"
+    ]
+  },
+  {
+    "slug": "popcorn-ceiling-removal",
+    "name": "Popcorn Ceiling Removal",
+    "category": "Painting & Drywall",
+    "title": "Popcorn Ceiling Removal in Naples, FL | Clever Builders LLC",
+    "metaDescription": "Popcorn ceiling removal and refinishing in Naples and Collier County, with asbestos testing on older homes. Call (239) 200-1991.",
+    "intro": "Removing a popcorn ceiling is the fastest way to make a dated Naples house read current, and it is messier than almost anyone expects. Clever Builders removes and refinishes ceilings across Collier County with full containment, and tests before disturbing anything on an older home.",
+    "includes": [
+      "Asbestos testing on homes built before the 1980s",
+      "Full floor, wall, and fixture containment",
+      "Scraping and skim coating to a smooth finish",
+      "Knockdown or orange peel texture if preferred",
+      "Ceiling repair where the drywall is damaged",
+      "Priming and two finish coats",
+      "Debris removal and cleanup"
+    ],
+    "localHeading": "Test before you scrape",
+    "local": "Popcorn texture applied before the early 1980s can contain asbestos, and Naples has a substantial stock of homes from exactly that era. Scraping it dry puts fibers into the air throughout the house. The test is inexpensive and fast, and we arrange it through a licensed testing firm before any work begins. If it comes back positive, removal becomes a licensed abatement job and we refer it out rather than handling it ourselves.",
+    "faqs": [
+      {
+        "q": "How do I know if my ceiling has asbestos?",
+        "a": "Age is the indicator, testing is the answer. Homes built before the early 1980s should be tested. We arrange it before scheduling the work."
+      },
+      {
+        "q": "Smooth or new texture?",
+        "a": "Smooth is the current preference in Naples and shows every imperfection, so it takes more skim coat. A light knockdown is more forgiving and still reads modern."
+      }
+    ],
+    "related": [
+      "drywall-installation-repair",
+      "interior-painting",
+      "house-painting",
+      "baseboard-trim-work"
+    ]
+  },
+  {
+    "slug": "outdoor-shower",
+    "name": "Outdoor Showers",
+    "category": "Outdoor Living",
+    "title": "Outdoor Shower Installation in Naples, FL | Clever Builders LLC",
+    "metaDescription": "Outdoor shower construction in Naples and Collier County, built with marine-grade hardware for salt air. Call (239) 200-1991.",
+    "intro": "An outdoor shower keeps sand and chlorine out of the house, which in a Naples home with light flooring pays for itself in wear. Clever Builders builds outdoor showers across Collier County with hot and cold supply, real drainage, and hardware chosen to survive the environment it sits in.",
+    "includes": [
+      "Hot and cold water supply via licensed plumbers",
+      "Marine-grade stainless or solid brass fixtures",
+      "Tile, stone, or composite wall finishes",
+      "Privacy walls, screens, or enclosures",
+      "Slip-resistant floor surface",
+      "Drainage routed away from the foundation",
+      "Accessible shutoff for the rare cold snap"
+    ],
+    "localHeading": "Chrome will not survive here",
+    "local": "Standard chrome and builder-grade stainless pit within a season on a coastal Naples property. Marine-grade stainless or solid brass costs more up front and is the only thing that still looks right in year five. The second detail is drainage: water has to be carried decisively away from the slab edge, because an outdoor shower that puddles against the foundation will eventually find its way into the wall.",
+    "faqs": [
+      {
+        "q": "Does it need hot water?",
+        "a": "Not strictly, but nearly everyone wants it, and running the hot supply is far easier while the wall is open than adding it later."
+      },
+      {
+        "q": "Do I need a permit?",
+        "a": "Plumbing work requires one. We pull what the scope requires and handle the inspection."
+      }
+    ],
+    "related": [
+      "pool-bath",
+      "patio-lanai-remodeling",
+      "outdoor-kitchens",
+      "plumbing-upgrades"
+    ]
+  },
+  {
+    "slug": "screen-enclosure",
+    "name": "Screen & Lanai Enclosures",
+    "category": "Outdoor Living",
+    "title": "Screen & Lanai Enclosure Repair in Naples, FL | Clever Builders LLC",
+    "metaDescription": "Lanai and pool cage screen enclosure repair, rescreening, and rebuilds in Naples and Collier County. Call (239) 200-1991.",
+    "intro": "Screen enclosures are what make a Naples lanai usable, and they take the full force of every storm season. Clever Builders repairs, rescreens, and rebuilds lanai and pool cage enclosures across Collier County, coordinating the work alongside any other outdoor remodeling so it is sequenced correctly.",
+    "includes": [
+      "Rescreening panels or full enclosures",
+      "Screen type selection, including no-see-um and pet-resistant mesh",
+      "Frame repair and member replacement",
+      "Fastener and anchor replacement",
+      "Door and latch repair or replacement",
+      "Kickplate installation",
+      "Coordination with lanai and deck remodeling"
+    ],
+    "localHeading": "Rescreen after the other work, not before",
+    "local": "The sequencing mistake we see most often is rescreening a Naples lanai and then deciding to retile the deck or add an outdoor kitchen, which means trades working inside fresh screen and almost always a repair afterward. Screen goes last. On materials, standard mesh is cheapest and no-see-um mesh is what most Collier County homeowners actually want given how close the evenings get, though it cuts airflow noticeably and should be a deliberate trade-off.",
+    "faqs": [
+      {
+        "q": "Repair or replace the whole enclosure?",
+        "a": "Individual panels and members are routinely replaceable. A frame with widespread corrosion at the anchors is usually past the point where piecemeal repair is economical."
+      },
+      {
+        "q": "What screen should I choose?",
+        "a": "Standard mesh for maximum airflow, no-see-um mesh if the evening bugs are the problem, pet mesh at ground level where a dog pushes on it."
+      }
+    ],
+    "related": [
+      "patio-lanai-remodeling",
+      "outdoor-kitchens",
+      "pool-bath",
+      "hurricane-doors"
+    ]
+  },
+  {
+    "slug": "hurricane-doors",
+    "name": "Hurricane Impact Doors",
+    "category": "Impact Windows & Doors",
+    "title": "Hurricane Impact Door Installation in Naples, FL | Clever Builders LLC",
+    "metaDescription": "Impact-rated entry, french, and sliding door installation in Naples and Collier County, installed to product approval. Call (239) 200-1991.",
+    "intro": "Doors are the largest openings in most Naples homes and the ones most likely to fail in a storm. Clever Builders installs impact-rated entry doors, french doors, and sliding glass doors across Collier County, permitted and installed to the manufacturer's product approval.",
+    "includes": [
+      "Impact-rated entry and french doors",
+      "Impact sliding glass door replacement",
+      "Permitting with product approval documentation",
+      "Installation to the manufacturer's fastening schedule",
+      "Flashing and waterproofing at the opening",
+      "Threshold and sill pan detailing",
+      "Stucco and interior trim repair after installation"
+    ],
+    "localHeading": "The sill pan is where doors leak",
+    "local": "An impact door that passes its wind rating can still let water in, and in Naples the failure almost always happens at the sill rather than the glass. Wind-driven rain is pushed horizontally and upward at a threshold, so the sill pan and the end dams have to be installed before the door goes in. There is no way to add them afterward without pulling the door back out. That detail is invisible in a finished install and is the difference between a dry hallway and an annual callback.",
+    "faqs": [
+      {
+        "q": "Do impact doors reduce insurance premiums?",
+        "a": "Often, through wind mitigation credits, but you need the permit documentation and a wind mitigation inspection to claim them. Keep the paperwork we provide."
+      },
+      {
+        "q": "Can I replace just the sliders?",
+        "a": "Yes. Each opening is permitted and inspected on its own, so phased replacement is entirely workable."
+      }
+    ],
+    "related": [
+      "impact-windows",
+      "patio-lanai-remodeling",
+      "screen-enclosure",
+      "room-additions"
+    ]
+  },
+  {
+    "slug": "remodeling-contractor",
+    "name": "Remodeling Contractor",
+    "category": "Home Additions & Conversions",
+    "title": "Remodeling Contractor in Naples, FL | Clever Builders LLC",
+    "metaDescription": "Licensed remodeling contractor serving Naples and Collier County. One contract, one schedule, one point of responsibility. Call (239) 200-1991.",
+    "intro": "Most remodeling problems are not craft problems, they are coordination problems: tile sets before the plumber reroughs, counters template against cabinets that were never leveled, nobody pulled the permit. Clever Builders works as the remodeling contractor on Naples projects, carrying the permit, the schedule, and the subcontractors under one contract.",
+    "includes": [
+      "Single contract covering the full scope",
+      "Collier County permitting and inspection management",
+      "Scheduling and supervision of all subcontractors",
+      "Licensed electrical and plumbing subcontractors",
+      "Written scope and fixed pricing before work starts",
+      "Daily site protection and cleanup",
+      "Punch list completion and final walkthrough"
+    ],
+    "localHeading": "Why owner-builder goes wrong here",
+    "local": "Homeowners in Naples sometimes pull an owner-builder permit to save the contractor's margin, and the usual outcome is not a cost overrun but a schedule collapse. Trades will not wait on each other for someone who cannot hold them to a sequence, and in a seasonal market the good subs simply move to the next job rather than come back. The other recurring issue is condo and HOA paperwork, where association review runs on its own calendar regardless of your construction schedule.",
+    "faqs": [
+      {
+        "q": "Do you take small projects?",
+        "a": "We take whole rooms and up. For sub-$5,000 handyman work you are better served by a handyman, and we will say so rather than pad a quote."
+      },
+      {
+        "q": "How do you price?",
+        "a": "A written fixed scope and price after walking the project, not a range over the phone. Changes are priced in writing before they are made."
+      }
+    ],
+    "related": [
+      "whole-home-remodeling",
+      "kitchen-remodeling",
+      "bathroom-remodeling",
+      "condo-remodeling"
     ]
   }
 ]

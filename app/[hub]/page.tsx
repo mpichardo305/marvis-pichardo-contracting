@@ -102,6 +102,7 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
                 Call (239) 200-1991
               </Button>
             </a>
+            {hub.ctaNote && <p className="mt-4 max-w-2xl text-sm text-gray-600">{hub.ctaNote}</p>}
           </div>
         </section>
 
@@ -111,7 +112,7 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
               {items.length} {hub.name.toLowerCase()} services
             </h2>
             <p className="mb-8 max-w-2xl text-gray-600">
-              Every service below is work Clever Builders performs across Naples, Marco Island, Bonita Springs, and the
+              Every service below is work Clever Builders manages across Naples, Marco Island, Bonita Springs, and the
               rest of Collier County.
             </p>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -126,6 +127,11 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
                 </Link>
               ))}
             </div>
+            {hub.scopeNote && (
+              <p className="mt-10 max-w-3xl rounded-lg border border-gray-200 bg-gray-50 p-5 text-sm text-gray-600">
+                {hub.scopeNote}
+              </p>
+            )}
           </div>
         </section>
 

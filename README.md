@@ -49,6 +49,7 @@ It fails the build (non-zero exit) on any of:
 
 - a page that does not return 200
 - an internal link that does not return 200
+- a retired URL that 404s instead of 301-ing to its replacement
 - a hub not linked from the homepage
 - a service page not listed on its hub (orphan — invisible to crawlers)
 - a service page with no link back up to its hub
@@ -78,9 +79,9 @@ If you ever rewrite this script, keep that guard.
 The link graph is deliberate, and the link checker enforces it:
 
 ```
-homepage  ->  7 category hubs  ->  30 service pages
-                    ^                     |
-                    +---------------------+
+homepage  ->  10 category hubs  ->  40 service pages
+                    ^                      |
+                    +----------------------+
 ```
 
 The homepage links **only to the hubs**, not to all 30 services. This is the
@@ -94,6 +95,23 @@ homepage once.
 Hubs live in **`lib/hubs.ts`**, one per `category` value in `lib/services.ts`.
 Every category must have exactly one hub — add a category to `services.ts` and
 you must add its hub, or those services become unreachable.
+
+### Hubs are chosen by search volume, not by category logic
+
+Every hub targets a term with measured Google Ads volume in Naples. **No page
+gets a hub, or a keyword in its title tag, without a volume check first.** The
+procedure is written up in `clever-builders-seo-activities-backlog.md` under
+"Keyword research procedure".
+
+This rule exists because the first version of this structure was built from
+category logic and gave a top-level hub to `aging in place` (10/mo, and 0 in 11
+of the 12 months) while `quartz countertops` (260/mo) had no page at all.
+
+### Changing a slug means adding a redirect
+
+Live URLs are in the submitted sitemap. Any renamed hub or service slug needs an
+entry in `redirects()` in `next.config.mjs` **and** in the `RETIRED` list in
+`scripts/check-links.mjs`, which fails the build if one 404s.
 
 ## Content
 
@@ -117,6 +135,13 @@ Each entry needs:
 | `scopeNote` | Optional license-scope disclaimer |
 
 ### Licensing constraints — do not write around these
+
+**The plumbing and electrical pages are the sensitive ones.** Fla. Stat.
+§ 489.127(1)(f) makes it an offense to advertise contracting services in a
+category you are not certified for. Felix holds a CGC, not a plumbing or
+electrical license. Those pages target the search terms, but must never claim or
+imply Clever Builders holds those licenses. The scope note on
+`/plumbing-and-electrical` is load-bearing — do not remove or soften it.
 
 Felix holds a Florida **Certified General Contractor** license (CGC1538203). The
 site must not imply work outside that scope:
